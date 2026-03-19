@@ -26,7 +26,14 @@ body { background: var(--bg); color: var(--text); font-family: Inter, system-ui,
   overflow: hidden;
 }
 
-.header { grid-area: header; min-height: 0; }
+.header { 
+  grid-area: header; 
+  min-height: 0; 
+  padding: 0 24px;
+  padding-top: 8px;
+  flex-direction: row !important;
+  justify-content: center;
+}
 .left   { grid-area: left; min-height: 0; overflow: hidden; }
 .main   { grid-area: main; min-height: 0; overflow: hidden; }
 .right  { grid-area: right; min-height: 0; overflow: hidden; }
@@ -56,6 +63,27 @@ body { background: var(--bg); color: var(--text); font-family: Inter, system-ui,
   color: var(--brand);
   font-weight: 600;
   font-size: 18px;
+  padding-top: 4px;
 }
 
 .flex-center { display: flex; align-items: center; justify-content: center; }
+
+.header > div:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.9;
+}
+
+.header .logo {
+  flex-shrink: 0;
+}
+
+.header dv-decoration-5 {
+  flex-shrink: 0;
+  max-width: 300px;
+}
