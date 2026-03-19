@@ -38,7 +38,7 @@ const items = ref<ChartItem[]>([
         <dv-border-box-1 style="width:100%; height:100%;">
             <div style="height:100%; padding:8px; box-sizing:border-box; display:grid; grid-template-rows: 1fr 1fr; gap: 8px;">
             <LineChartCard title="中心-趋势分析" :items="items" />
-            <LineChartCard title="中心-增长率" :items="items" />
+            <LineChartCard title="中心-增长率" :items="items" percentage />
           </div>
         </dv-border-box-1>
       </main>

@@ -9,11 +9,17 @@ export interface ChartItem {
 const props = defineProps<{
   title?: string;
   items?: ChartItem[];
+  percentage?: boolean;
 }>();
 
 const option = reactive<any>({
   backgroundColor: 'transparent',
-  tooltip: { trigger: 'axis' },
+  tooltip: { trigger: 'axis', formatter: (params: any) => {
+    if (!params || !params.length) return '';
+    const item = params[0];
+    const value = props.percentage ? `${item.value}%` : item.value;
+    return `${item.name}<br/>${item.marker}${item.seriesName}: ${value}`;
+  } },
   grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
   xAxis: {
     type: 'category',
@@ -24,7 +30,7 @@ const option = reactive<any>({
   },
   yAxis: {
     type: 'value',
-    axisLabel: { color: '#9aa4b2' },
+    axisLabel: { color: '#9aa4b2', formatter: (val: number) => props.percentage ? `${val}%` : val },
     splitLine: { lineStyle: { color: '#1f2d3d' } }
   },
   series: [
