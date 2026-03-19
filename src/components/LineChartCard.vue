@@ -9,11 +9,15 @@ export interface ChartItem {
 const props = defineProps<{
   title?: string;
   items?: ChartItem[];
+  isPercent?: boolean;
 }>();
 
 const option = reactive<any>({
   backgroundColor: 'transparent',
-  tooltip: { trigger: 'axis' },
+  tooltip: { 
+    trigger: 'axis',
+    formatter: null
+  },
   grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
   xAxis: {
     type: 'category',
@@ -24,7 +28,10 @@ const option = reactive<any>({
   },
   yAxis: {
     type: 'value',
-    axisLabel: { color: '#9aa4b2' },
+    axisLabel: { 
+      color: '#9aa4b2',
+      formatter: null
+    },
     splitLine: { lineStyle: { color: '#1f2d3d' } }
   },
   series: [
@@ -63,6 +70,20 @@ watchEffect(() => {
   const values = (props.items ?? []).map(i => i.value);
   option.xAxis.data = names;
   option.series[0].data = values;
+  
+  if (props.isPercent) {
+    option.tooltip.formatter = (params: any) => {
+      let result = params[0].axisValue + '<br/>';
+      params.forEach((item: any) => {
+        result += `${item.seriesName}: ${item.value}%<br/>`;
+      });
+      return result;
+    };
+    option.yAxis.axisLabel.formatter = '{value}%';
+  } else {
+    option.tooltip.formatter = null;
+    option.yAxis.axisLabel.formatter = null;
+  }
 });
 </script>
 
