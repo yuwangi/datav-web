@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { reactive, watchEffect } from 'vue';
+import { reactive, watchEffect, ref, onMounted, onUnmounted } from 'vue';
+import type { EChartsOption } from 'echarts';
 
 export interface ChartItem {
   name: string;
@@ -11,7 +12,9 @@ const props = defineProps<{
   items?: ChartItem[];
 }>();
 
-const option = reactive<any>({
+const chartRef = ref<any>(null);
+
+const option = reactive<EChartsOption>({
   backgroundColor: 'transparent',
   tooltip: { trigger: 'axis' },
   grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
@@ -42,6 +45,18 @@ watchEffect(() => {
   option.xAxis.data = names;
   option.series[0].data = values;
 });
+
+const handleResize = () => {
+  chartRef.value?.chart?.resize();
+};
+
+onMounted(() => {
+  window.addEventListener('resize', handleResize);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('resize', handleResize);
+});
 </script>
 
 <template>
@@ -51,7 +66,7 @@ watchEffect(() => {
       <span>{{ props.title || '统计图' }}</span>
     </div>
     <div class="panel-body">
-      <v-chart :option="option" autoresize style="width: 100%; height: 100%" />
+      <v-chart ref="chartRef" :option="option" autoresize style="width: 100%; height: 100%" />
     </div>
   </div>
 </template>
