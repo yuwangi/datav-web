@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, watchEffect } from 'vue';
+import { reactive, watchEffect, computed } from 'vue';
 
 export interface ChartItem {
   name: string;
@@ -11,9 +11,18 @@ const props = defineProps<{
   items?: ChartItem[];
 }>();
 
+const isGrowthRate = computed(() => props.title?.includes('增长率') || props.title?.includes('增长'));
+
 const option = reactive<any>({
   backgroundColor: 'transparent',
-  tooltip: { trigger: 'axis' },
+  tooltip: {
+    trigger: 'axis',
+    formatter: (params: any[]) => {
+      const p = params[0];
+      const value = isGrowthRate.value ? `${p.value}%` : p.value;
+      return `${p.name}<br/>${p.seriesName}: ${value}`;
+    }
+  },
   grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
   xAxis: {
     type: 'category',
@@ -24,7 +33,10 @@ const option = reactive<any>({
   },
   yAxis: {
     type: 'value',
-    axisLabel: { color: '#9aa4b2' },
+    axisLabel: {
+      color: '#9aa4b2',
+      formatter: (value: number) => isGrowthRate.value ? `${value}%` : value
+    },
     splitLine: { lineStyle: { color: '#1f2d3d' } }
   },
   series: [
