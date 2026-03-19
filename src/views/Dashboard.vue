@@ -28,7 +28,7 @@ const items = ref<ChartItem[]>([
 
       <aside class="left">
         <dv-border-box-8 :reverse="true" style="width:100%; height:100%;">
-          <div style="height:100%; padding:8px; box-sizing:border-box;">
+          <div style="height:100%; padding:8px; box-sizing:border-box; display:flex; flex-direction:column;">
             <EChartCard title="左侧-指标统计" :items="items" />
           </div>
         </dv-border-box-8>
@@ -45,7 +45,7 @@ const items = ref<ChartItem[]>([
 
       <aside class="right">
         <dv-border-box-10 style="width:100%; height:100%;">
-          <div style="height:100%; padding:8px; box-sizing:border-box;">
+          <div style="height:100%; padding:8px; box-sizing:border-box; display:flex; flex-direction:column;">
             <PieChartCard title="右侧-分布占比" :items="items" />
           </div>
         </dv-border-box-10>
