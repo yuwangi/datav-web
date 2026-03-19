@@ -20,9 +20,9 @@ const items = ref<ChartItem[]>([
       <header class="header panel flex-center">
         <div class="logo">智慧大屏框架</div>
         <dv-decoration-5 style="width: 300px; height: 30px; margin-left: 16px;" />
-        <div style="margin-left:auto; display:flex; align-items:center; gap:12px; padding-right:12px; opacity:.9;">
-          <dv-digital-flop :config="{ number: [2024], content: '{nt}', style: { fontSize: 20 } }" style="height: 24px" />
-          <span>演示环境</span>
+        <div class="header-right">
+          <dv-digital-flop :config="{ number: [2024], content: '{nt}', style: { fontSize: 18 } }" style="height: 22px" />
+          <span class="env-label">演示环境</span>
         </div>
       </header>
 
@@ -59,4 +59,23 @@ const items = ref<ChartItem[]>([
 </template>
 
 <style scoped>
+.header {
+  position: relative;
+  padding-top: 12px;
+}
+
+.header-right {
+  position: absolute;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.env-label {
+  white-space: nowrap;
+  font-size: 14px;
+}
 </style>
