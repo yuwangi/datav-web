@@ -17,10 +17,10 @@ const items = ref<ChartItem[]>([
 <template>
 
     <div class="container">
-      <header class="header panel flex-center">
+      <header class="header panel">
         <div class="logo">智慧大屏框架</div>
         <dv-decoration-5 style="width: 300px; height: 30px; margin-left: 16px;" />
-        <div style="margin-left:auto; display:flex; align-items:center; gap:12px; padding-right:12px; opacity:.9;">
+        <div>
           <dv-digital-flop :config="{ number: [2024], content: '{nt}', style: { fontSize: 20 } }" style="height: 24px" />
           <span>演示环境</span>
         </div>
