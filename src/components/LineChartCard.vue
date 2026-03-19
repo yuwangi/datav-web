@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, watchEffect } from 'vue';
+import { reactive, watchEffect, ref, onMounted, onUnmounted } from 'vue';
 
 export interface ChartItem {
   name: string;
@@ -10,6 +10,10 @@ const props = defineProps<{
   title?: string;
   items?: ChartItem[];
 }>();
+
+const chartRef = ref<any>(null);
+const containerRef = ref<HTMLElement | null>(null);
+let resizeObserver: ResizeObserver | null = null;
 
 const option = reactive<any>({
   backgroundColor: 'transparent',
@@ -64,6 +68,23 @@ watchEffect(() => {
   option.xAxis.data = names;
   option.series[0].data = values;
 });
+
+onMounted(() => {
+  if (containerRef.value) {
+    resizeObserver = new ResizeObserver(() => {
+      if (chartRef.value) {
+        chartRef.value.resize();
+      }
+    });
+    resizeObserver.observe(containerRef.value);
+  }
+});
+
+onUnmounted(() => {
+  if (resizeObserver) {
+    resizeObserver.disconnect();
+  }
+});
 </script>
 
 <template>
@@ -72,8 +93,8 @@ watchEffect(() => {
       <dv-decoration-8 style="width: 200px; height: 18px" />
       <span>{{ props.title || '趋势图' }}</span>
     </div>
-    <div class="panel-body">
-      <v-chart :option="option" autoresize style="width: 100%; height: 100%" />
+    <div class="panel-body" ref="containerRef">
+      <v-chart ref="chartRef" :option="option" autoresize style="width: 100%; height: 100%" />
     </div>
   </div>
 </template>
