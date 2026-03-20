@@ -47,7 +47,7 @@ watchEffect(() => {
 <template>
   <div class="panel" style="height: 100%">
     <div class="panel-title">
-      <dv-decoration-8 style="width: 200px; height: 18px" />
+      <dv-decoration-8 style="width: 150px; height: 18px" />
       <span>{{ props.title || '统计图' }}</span>
     </div>
     <div class="panel-body">
