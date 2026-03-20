@@ -35,20 +35,20 @@ const items = ref<ChartItem[]>([
       </aside>
 
       <main class="main">
-        <dv-border-box-1 style="width:100%; height:100%;">
+        <dv-border-box-8 style="width:100%; height:100%;">
             <div style="height:100%; padding:8px; box-sizing:border-box; display:grid; grid-template-rows: 1fr 1fr; gap: 8px;">
             <LineChartCard title="中心-趋势分析" :items="items" />
             <LineChartCard title="中心-增长率" :items="items" />
           </div>
-        </dv-border-box-1>
+        </dv-border-box-8>
       </main>
 
       <aside class="right">
-        <dv-border-box-10 style="width:100%; height:100%;">
+        <dv-border-box-8 style="width:100%; height:100%;">
           <div style="height:100%; padding:8px; box-sizing:border-box;">
             <PieChartCard title="右侧-分布占比" :items="items" />
           </div>
-        </dv-border-box-10>
+        </dv-border-box-8>
       </aside>
 
       <footer class="footer panel flex-center" style="opacity:.7; font-size:12px;">
